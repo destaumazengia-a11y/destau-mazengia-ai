@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#030814">
+<title>DESTAU MAZENGIA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030814;color:white;font-family:Arial,sans-serif}
+header{padding:22px 16px;border-bottom:1px solid #123d70;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}
+.logo span{color:#159cff}
+.status{color:#30e9a0;font-size:11px}
+main{max-width:650px;margin:auto;padding:20px}
+.hero{text-align:center;padding:48px 0 30px}
+.orb{width:115px;height:115px;margin:auto;border-radius:50%;background:radial-gradient(circle,#5bd5ff,#0875ed 45%,#07132c 75%);box-shadow:0 0 35px #087dff,0 0 85px #0646a8;animation:pulse 3s infinite alternate}
+@keyframes pulse{to{transform:scale(1.07);box-shadow:0 0 65px #087dff}}
+h1{font-size:29px;margin:24px 0 8px}
+h1 span{color:#159cff}
+.sub{color:#91a9ca;font-size:13px}
+.panel{border:1px solid #174d83;background:#08152a;border-radius:17px;padding:17px;margin:15px 0}
+.panel h3{color:#54baff;margin:0 0 10px}
+#messages{display:flex;flex-direction:column;gap:12px;padding:10px 0}
+.message{padding:14px;border-radius:15px;max-width:90%;line-height:1.6;overflow-wrap:anywhere}
+.user{align-self:flex-start;background:#103d70}
+.ai{align-self:flex-end;background:#101d32;border:1px solid #1b4775}
+.composer{position:sticky;bottom:0;background:#030814;padding:12px 0 20px;display:flex;gap:8px}
+input{min-width:0;flex:1;background:#101d32;border:1px solid #1765a9;border-radius:15px;padding:16px;color:white;font-size:16px;outline:none}
+button{background:linear-gradient(135deg,#078cff,#1748c8);border:0;border-radius:14px;padding:0 20px;color:white;font-weight:bold;font-size:16px}
+footer{text-align:center;color:#597697;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DESTAU <span>MAZENGIA AI</span></div>
+<div class="status">● ONLINE</div>
+</header>
+<main>
+<section class="hero" id="welcome">
+<div class="orb"></div>
+<h1>DESTAU <span>MAZENGIA AI</span></h1>
+<div class="sub">YOUR PERSONAL INTELLIGENCE SYSTEM</div>
+<p class="sub">ברוך הבא למערכת הבינה שלך.</p>
+</section>
+<div class="panel">
+<h3>מערכת DESTAU</h3>
+<div class="sub">ממשק ראשי · גרסה 1.0</div>
+</div>
+<section id="messages"></section>
+<div class="composer">
+<input id="prompt" placeholder="כתוב הודעה ל-DESTAU..." autocomplete="off">
+<button onclick="sendMessage()">שלח</button>
+</div>
+<footer>DESTAU MAZENGIA AI · LOCAL INTELLIGENCE</footer>
+</main>
+<script>
+const input=document.getElementById('prompt');
+const messages=document.getElementById('messages');
+function addMessage(t,c){
+let d=document.createElement('div');
+d.className='message '+c;
+d.textContent=t;
+messages.appendChild(d);
+}
+function sendMessage(){
+let v=input.value.trim();
+if(!v)return;
+document.getElementById('welcome').style.display='none';
+addMessage(v,'user');
+input.value='';
+addMessage('קיבלתי את ההודעה שלך. מנוע ה-AI עדיין בתהליך חיבור. בקרוב אוכל לענות באמצעות מודל בינה מלאכותית מקומי.','ai');
+}
+input.addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
+</script>
+</body>
+</html>
